@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg:    #0A1F3D;
+    --navy:  #0A1F3D;
+    --navy-700: #062340;
+    --navy-900: #06152A;
+    --teal:  #00C2CC;
+    --paper: #E6ECF2;
+  }
+
+  html, body {
+    background: var(--bg);
+    color: #EAF1F7;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body { overflow-x: hidden; }
+
+  ::selection { background: rgba(0,194,204,0.45); color: #fff; }
+
+  /* Lenis */
+  html.lenis, html.lenis body { height: auto; }
+  .lenis.lenis-smooth { scroll-behavior: auto !important; }
+  .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+  .lenis.lenis-stopped { overflow: clip; }
+}
+
+@layer components {
+  .pad-x      { @apply px-5 md:px-10 lg:px-16 xl:px-24; }
+  .max-shell  { @apply mx-auto w-full max-w-[1440px]; }
+  .h-eyebrow  { @apply text-[12px] font-medium uppercase tracking-[0.16em]; }
+  .pill-btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-teal-400 px-5 py-2.5 text-sm font-medium text-teal-300 transition-colors hover:bg-teal-400 hover:text-navy-900;
+  }
+  .pill-btn-solid {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-teal-400 px-7 py-3.5 text-base font-medium text-navy-900 shadow-glow transition-transform hover:scale-[1.03] hover:bg-teal-300;
+  }
+  .nav-pill {
+    @apply inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/[0.04] px-2 py-1.5 backdrop-blur;
+  }
+  .field {
+    @apply w-full rounded-xl border border-white/10 bg-navy-700/70 px-4 py-3 text-base text-white placeholder-white/40 transition-all duration-200 focus:border-teal-400 focus:bg-navy-700 focus:outline-none focus:ring-2 focus:ring-teal-400/30;
+  }
+}
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+  .text-teal-grad {
+    background: linear-gradient(180deg, #3ED5DC 0%, #00C2CC 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .text-white-grad {
+    background: linear-gradient(180deg, #FFFFFF 0%, #BCCCDE 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
